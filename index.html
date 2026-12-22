@@ -21,6 +21,7 @@ button[aria-pressed="true"]{background:var(--card);color:var(--accent);font-weig
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 20px 28px}
 .call{font:.8rem var(--mono);color:var(--brown);margin:0}
+#foto{display:block;width:144px;height:144px;border-radius:50%;margin:16px 0 4px;border:3px solid var(--line)}
 h1{font-size:2.1rem;line-height:1.15;margin:8px 0 0}
 .tag{margin:4px 0 0;padding-bottom:12px;border-bottom:2px solid var(--brown);font-style:italic;color:var(--mute)}
 h2{font:.8rem var(--mono);color:var(--mute);margin:28px 0 4px}
@@ -36,6 +37,7 @@ footer{font-size:.8rem;color:var(--mute);padding:20px 4px}
 <nav aria-label="Taal / Langue / Sprache / Language / Idioma"><button type="button" id="b-nl" data-l="nl" aria-pressed="true">NL</button><button type="button" id="b-fr" data-l="fr" aria-pressed="false">FR</button><button type="button" id="b-de" data-l="de" aria-pressed="false">DE</button><button type="button" id="b-en" data-l="en" aria-pressed="false">EN</button><button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button></nav>
 <article>
 <p class="call">📌 <span data-k="where">Brussel</span> · 🗣 NL FR DE EN ES</p>
+<img id="foto" src="patrick.jpg" width="144" height="144" alt="Portretfoto van Patrick">
 <h1>librarian.be</h1>
 <p class="tag" data-k="tag">Bibliothecaris in Brussel</p>
 <p data-k="bio">Hallo, ik ben Patrick. Ik ben bibliothecaris en woon in Brussel. Ik hou van bibliotheken, talen en kunst. Ook wiskunde en natuur boeien me.</p>
@@ -60,7 +62,8 @@ footer{font-size:.8rem;color:var(--mute);padding:20px 4px}
 </footer>
 <script>
 const T={"nl": {"tag": "Bibliothecaris in Brussel", "facts": "Feiten doen ertoe", "bio": "Hallo, ik ben Patrick. Ik ben bibliothecaris en woon in Brussel. Ik hou van bibliotheken, talen en kunst. Ook wiskunde en natuur boeien me.", "tt": "Tijdreiziger", "where": "Brussel", "links": "Vind me online"}, "fr": {"tag": "Bibliothécaire à Bruxelles", "facts": "Les faits comptent", "bio": "Bonjour, je suis Patrick. Je suis bibliothécaire et j’habite à Bruxelles. J’aime les bibliothèques, les langues et les arts. Les mathématiques et la nature m’intéressent aussi.", "tt": "Voyageur dans le temps", "where": "Bruxelles", "links": "Retrouvez-moi en ligne"}, "de": {"tag": "Bibliothekar in Brüssel", "facts": "Fakten zählen", "bio": "Hallo, ich bin Patrick. Ich bin Bibliothekar und lebe in Brüssel. Ich liebe Bibliotheken, Sprachen und die Künste. Auch Mathematik und Natur interessieren mich.", "tt": "Zeitreisender", "where": "Brüssel", "links": "Hier findest du mich online"}, "en": {"tag": "Librarian living in Brussels", "facts": "Facts matter", "bio": "Hey, I’m Patrick. I’m a librarian living in Brussels, Belgium. I am a fan of libraries, languages, and arts. I’m also interested in mathematics and nature.", "tt": "Time traveller", "where": "Brussels", "links": "Find me online"}, "es": {"tag": "Bibliotecario en Bruselas", "facts": "Los hechos importan", "bio": "Hola, soy Patrick. Soy bibliotecario y vivo en Bruselas. Me apasionan las bibliotecas, los idiomas y las artes. También me interesan las matemáticas y la naturaleza.", "tt": "Viajero en el tiempo", "where": "Bruselas", "links": "Encuéntrame en internet"}};
-function set(l){if(!T[l])return;document.documentElement.lang=l;
+const ALT={'nl': 'Portretfoto van Patrick', 'fr': 'Portrait de Patrick', 'de': 'Porträtfoto von Patrick', 'en': 'Portrait of Patrick', 'es': 'Retrato de Patrick'};
+function set(l){if(!T[l])return;document.getElementById("foto").alt=ALT[l];document.documentElement.lang=l;
 document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[l][e.dataset.k]);
 document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
 try{localStorage.setItem('lang',l)}catch(e){}}

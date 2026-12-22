@@ -65,11 +65,9 @@ const T={"nl": {"tag": "Bibliothecaris in Brussel", "facts": "Feiten doen ertoe"
 const ALT={'nl': 'Portretfoto van Patrick', 'fr': 'Portrait de Patrick', 'de': 'Porträtfoto von Patrick', 'en': 'Portrait of Patrick', 'es': 'Retrato de Patrick'};
 function set(l){if(!T[l])return;document.getElementById("foto").alt=ALT[l];document.documentElement.lang=l;
 document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[l][e.dataset.k]);
-document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
-try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));}
 document.querySelector('nav').addEventListener('click',e=>{const l=e.target.dataset.l;if(l)set(l)});
-let s;try{s=localStorage.getItem('lang')}catch(e){}
-set(s||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>T[x])||'nl');
+set('nl');
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>

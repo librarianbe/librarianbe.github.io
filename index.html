@@ -34,11 +34,12 @@ blockquote{position:relative;margin:0 0 20px;padding-left:44px;font-size:1rem;fo
 blockquote::before{content:"“";position:absolute;left:0;top:-6px;font:normal 4rem/1 var(--serif);color:var(--brown)}
 blockquote:lang(de)::before{content:"»"}blockquote:lang(fr)::before,blockquote:lang(es)::before{content:"«"}
 blockquote p{margin:0 0 4px}blockquote p+p{font-size:.85rem;font-style:normal}
+nav[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Taal / Langue / Sprache / Language / Idioma"><button type="button" id="b-nl" data-l="nl" aria-pressed="true">NL</button><button type="button" id="b-fr" data-l="fr" aria-pressed="false">FR</button><button type="button" id="b-de" data-l="de" aria-pressed="false">DE</button><button type="button" id="b-en" data-l="en" aria-pressed="false">EN</button><button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button></nav>
+<nav hidden aria-label="Taal / Langue / Sprache / Language / Idioma"><button type="button" id="b-nl" data-l="nl" aria-pressed="true">NL</button><button type="button" id="b-fr" data-l="fr" aria-pressed="false">FR</button><button type="button" id="b-de" data-l="de" aria-pressed="false">DE</button><button type="button" id="b-en" data-l="en" aria-pressed="false">EN</button><button type="button" id="b-es" data-l="es" aria-pressed="false">ES</button></nav>
 <article>
 <p class="call">📌 <span data-k="where">Brussel</span> · 🗣 NL FR DE EN ES</p>
 <img id="foto" src="patrick.jpg" width="144" height="144" alt="Portretfoto van Patrick">
@@ -75,6 +76,7 @@ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T[l][e.dataset.k]
 document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));}
 document.querySelector('nav').addEventListener('click',e=>{const l=e.target.dataset.l;if(l)set(l)});
 set('nl');
+document.querySelector('nav').hidden=false;
 document.getElementById('y').textContent=new Date().getFullYear();
 </script>
 </body>
